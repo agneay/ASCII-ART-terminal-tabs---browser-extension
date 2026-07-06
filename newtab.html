@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Tab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=JetBrains+Mono:wght@300;400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body class="theme-green crt-on">
+
+  <!-- CRT Scanlines and Glow Effects -->
+  <div class="crt-overlay"></div>
+  <div class="crt-vignette"></div>
+
+  <!-- Fullscreen Terminal Container -->
+  <div class="terminal-container">
+    
+    <!-- Rendered ANSI Colorscript Block -->
+    <div class="ascii-art-wrapper">
+      <pre id="ascii-art-render">Loading color script...</pre>
+    </div>
+
+    <!-- Interactive Prompt directly below the ASCII Art -->
+    <div class="terminal-prompt-line">
+      <span class="prompt-symbol">&gt;</span>
+      <div class="input-wrapper">
+        <input type="text" id="search-input" autofocus autocomplete="off" spellcheck="false" placeholder="Search or type command...">
+      </div>
+    </div>
+
+    <!-- Quick Access Section (Bookmarks & History) formatted like terminal files -->
+    <div class="quick-access-section" id="quick-access-section">
+      <div class="section-divider">--- QUICK ACCESS --------------------------------------------------------------------------------</div>
+      <div class="quick-access-grid">
+        <div class="access-panel">
+          <div class="panel-header">📂 ~/bookmarks</div>
+          <ul class="directory-list" id="bookmarks-list">
+            <li><span class="shortcut">b1</span> <span class="url-text">Loading bookmarks...</span></li>
+          </ul>
+        </div>
+        <div class="access-panel">
+          <div class="panel-header">📂 ~/history</div>
+          <ul class="directory-list" id="history-list">
+            <li><span class="shortcut">h1</span> <span class="url-text">Loading history...</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom controls bar (with buttons in footer as requested) -->
+  <footer class="subtle-footer">
+    <div class="footer-left">
+      <span class="indicator">●</span> ONLINE | SCRIPT: <span id="script-display">random</span> | ENGINE: <span id="engine-display">Google</span>
+    </div>
+    <div class="footer-right">
+      <a href="https://github.com/agneay" target="_blank" class="footer-link">github</a>
+      <span class="sep">|</span>
+      <a href="https://www.agneay.tech" target="_blank" class="footer-link">about dev</a>
+      <span class="sep">|</span>
+      <button id="settings-trigger" class="footer-btn">settings</button>
+    </div>
+  </footer>
+
+  <!-- Sliding Settings Panel -->
+  <div class="settings-panel" id="settings-panel">
+    <div class="settings-header">
+      <h2>Terminal Configuration</h2>
+      <button class="close-btn" id="settings-close">×</button>
+    </div>
+    
+    <div class="settings-body">
+      
+      <!-- Colorscript Settings -->
+      <div class="settings-section">
+        <h3>🎨 Color Script Art</h3>
+        <div class="form-group">
+          <label for="script-mode">Selection Mode</label>
+          <select id="script-mode">
+            <option value="random">Random Color Script</option>
+            <option value="permanent">Permanent Selection</option>
+          </select>
+        </div>
+        
+        <div class="form-group" id="permanent-script-group" style="display: none;">
+          <label for="permanent-script">Choose Script</label>
+          <select id="permanent-script">
+            <!-- Populated dynamically via JS -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Search Settings -->
+      <div class="settings-section">
+        <h3>🔍 Search Configuration</h3>
+        <div class="form-group">
+          <label for="search-engine">Search Engine</label>
+          <select id="search-engine">
+            <option value="google">Google</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="bing">Bing</option>
+            <option value="yahoo">Yahoo</option>
+            <option value="ecosia">Ecosia</option>
+            <option value="custom">Custom URL...</option>
+          </select>
+        </div>
+        
+        <div class="form-group" id="custom-engine-group" style="display: none;">
+          <label for="custom-engine-url">Custom Query URL (use %s for query)</label>
+          <input type="text" id="custom-engine-url" placeholder="https://example.com/search?q=%s">
+        </div>
+      </div>
+
+      <!-- Styling & Aesthetics -->
+      <div class="settings-section">
+        <h3>🖥️ Styling & Aesthetics</h3>
+        <div class="form-group">
+          <label for="terminal-theme">Terminal Color Theme</label>
+          <select id="terminal-theme">
+            <option value="green">Classic Green</option>
+            <option value="amber">Retro Amber</option>
+            <option value="cyan">Cyberpunk Cyan</option>
+            <option value="purple">Plasma Purple</option>
+            <option value="white">Clean Monochrome</option>
+            <option value="matrix">Matrix Rain</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="font-size">Font Size</label>
+          <select id="font-size">
+            <option value="small">Small (12px)</option>
+            <option value="medium">Medium (14px)</option>
+            <option value="large">Large (16px)</option>
+            <option value="xlarge">Extra Large (18px)</option>
+          </select>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="toggle-container">
+            <input type="checkbox" id="crt-toggle" checked>
+            <span class="toggle-slider"></span>
+            <span class="label-text">CRT Scanlines & Flicker</span>
+          </label>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="toggle-container">
+            <input type="checkbox" id="panels-toggle" checked>
+            <span class="toggle-slider"></span>
+            <span class="label-text">Show Bookmarks & History</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Information & Controls -->
+      <div class="settings-footer">
+        <button class="save-btn" id="settings-save">Save Settings</button>
+        <button class="reset-btn" id="settings-reset">Reset Defaults</button>
+      </div>
+
+      <div class="about-dev-panel">
+        <p>Terminal New Tab Override v1.0.0</p>
+        <p>Designed by <a href="https://www.agneay.tech" target="_blank">Agneay B Nair</a></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

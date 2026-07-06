@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASCII Art Tabs Settings</title>
+  <style>
+    body {
+      width: 260px;
+      margin: 0;
+      padding: 16px;
+      background-color: #0c0f0c;
+      color: #39ff14;
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      text-shadow: 0 0 3px rgba(57, 255, 20, 0.4);
+    }
+    h2 {
+      font-size: 1.1rem;
+      margin-top: 0;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed #39ff14;
+      padding-bottom: 6px;
+      text-align: center;
+    }
+    p {
+      font-size: 0.8rem;
+      color: #22c55e;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      background: transparent;
+      border: 1px solid #39ff14;
+      border-radius: 4px;
+      color: #39ff14;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      box-sizing: border-box;
+      margin-bottom: 8px;
+      transition: all 0.2s ease;
+    }
+    .btn:hover {
+      background: #39ff14;
+      color: #0c0f0c;
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.6);
+    }
+    .footer {
+      font-size: 0.7rem;
+      text-align: center;
+      color: #15803d;
+      margin-top: 12px;
+    }
+    .footer a {
+      color: #22c55e;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      color: #39ff14;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>📟 Terminal Tabs</h2>
+  <p>To configure settings, open a new browser tab and click the <strong>Settings</strong> button at the top-right.</p>
+  
+  <a href="chrome://newtab" id="open-tab-btn" class="btn" target="_blank">Open New Tab</a>
+  <button id="help-btn" class="btn">Extension Info</button>
+
+  <div class="footer">
+    v1.0.0 | <a href="https://www.agneay.tech" target="_blank">agneay.tech</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
